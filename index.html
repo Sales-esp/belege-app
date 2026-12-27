@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Belege</title>
+<meta name="theme-color" content="#14594a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Belege">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f5f4;--card:#fff;--ink:#17211e;--mute:#5b6a65;--line:#d5dcd9;--acc:#14594a;--acc-ink:#fff;--soft:#e2ece8;--bad:#a8321f;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#121716;--card:#1c2321;--ink:#e8eeeb;--mute:#9caaa5;--line:#35403c;--acc:#7cc9b3;--acc-ink:#0c211b;--soft:#24332e;--bad:#ff9d8a}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{background:var(--card);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);position:sticky;top:0;z-index:2}
+header .wrap{display:flex;align-items:center;gap:4px;min-height:56px}
+h1{font-size:19px;margin:0 auto 0 0}
+h2{font-size:18px;margin:0}
+nav{display:flex}
+nav button{background:none;border:0;border-bottom:3px solid transparent;min-height:56px;padding:0 12px;color:var(--mute)}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--acc);font-weight:600}
+main.wrap{padding-top:20px;padding-bottom:130px}
+.btn{min-height:46px;padding:8px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.btn.main{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:600}
+.btn:disabled{opacity:.5;cursor:default}
+.link{background:none;border:0;padding:10px 4px;color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.add{border:2px dashed var(--line);border-radius:12px;padding:20px;text-align:center}
+.add.over{border-color:var(--acc);background:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.add .row{justify-content:center}
+.hint{color:var(--mute);font-size:14px;margin:12px 0 0}
+.all{margin:20px 0 0}
+ul{list-style:none;margin:20px 0 0;padding:0}
+.item{display:grid;grid-template-columns:92px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.thumb{width:92px;height:122px;border-radius:6px;background:var(--soft);border:0;padding:0;display:grid;place-items:center;overflow:hidden;font-weight:600;color:var(--mute)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.fields{display:grid;gap:10px;min-width:0}
+label{display:block;font-size:14px;color:var(--mute)}
+input[type=text],select{display:block;width:100%;min-height:44px;margin-top:3px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:16px}
+.missing select{border-color:var(--bad)}
+.err{color:var(--bad);font-size:14px;margin:0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.foot span{overflow-wrap:anywhere}
+.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.bar .btn{width:100%}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.list li+li{border-top:1px solid var(--line)}
+.list button{width:100%;min-height:50px;padding:10px 16px;border:0;background:none;text-align:left;display:flex;justify-content:space-between;gap:12px;overflow-wrap:anywhere}
+.list button:hover{background:var(--soft)}
+.list small{color:var(--mute);white-space:nowrap}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.panel p{margin:8px 0 16px;color:var(--mute);max-width:60ch}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:min(460px,calc(100vw - 32px));padding:20px}
+dialog::backdrop{background:#0008}
+dialog form{display:grid;gap:14px}
+dialog .row{justify-content:flex-end}
+#view{width:min(900px,calc(100vw - 24px));padding:12px}
+#view img{display:block;max-width:100%;max-height:76vh;margin:0 auto 12px}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;max-width:calc(100vw - 32px);width:max-content;z-index:5}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Belege</h1>
+  <nav aria-label="Bereiche">
+    <button data-tab="erfassen">Erfassen</button><button data-tab="konten">Konten</button><button data-tab="ablage">Ablageort</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section id="erfassen">
+    <div id="setup" class="panel" hidden><h2 id="setupTitle"></h2><p id="setupText"></p><button class="btn main" id="setupBtn"></button></div>
+    <div class="add" id="drop">
+      <div class="row">
+        <button class="btn main" id="camBtn">Foto aufnehmen</button>
+        <button class="btn" id="fileBtn">Datei wählen</button>
+        <button class="btn" id="pasteBtn">Einfügen</button>
+      </div>
+      <p class="hint" id="dropHint">Du kannst Belege auch hierher ziehen oder mit Ctrl+V einfügen.</p>
+      <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+      <input type="file" id="file" multiple hidden>
+    </div>
+    <label class="all" id="all" hidden>Konto für alle Belege ohne Konto<select id="allSel"></select></label>
+    <ul id="items"></ul>
+  </section>
+  <section id="konten" hidden>
+    <div id="kontenList"><div class="head"><h2>Konten</h2><button class="btn main" id="newAcc">Neues Konto</button></div>
+      <ul class="list" id="accounts"></ul><p class="hint" id="accHint"></p></div>
+    <div id="kontoView" hidden><button class="link" id="back">Alle Konten</button><h2 id="kontoTitle"></h2>
+      <ul class="list" id="files"></ul><p class="hint" id="filesHint"></p></div>
+  </section>
+  <section id="ablage" hidden>
+    <div class="panel" id="current"><h2>Aktueller Ablageort</h2><p id="currentText"></p></div>
+    <div class="panel" id="odPanel"><h2>OneDrive</h2><p id="odText">Für Handy und PC. Du meldest dich mit deinem Microsoft-Konto an und wählst den Ordner.</p>
+      <div class="row"><button class="btn main" id="odLogin">Anmelden</button><button class="btn" id="odFolder" hidden>Ordner wählen</button><button class="link" id="odLogout" hidden>Abmelden</button></div></div>
+    <div class="panel" id="localPanel"><h2>Ordner auf diesem PC</h2><p>Wähle den Ordner in deinem OneDrive, in dem die Belege liegen sollen. OneDrive gleicht ihn dann selbst ab. Die App legt darin den Unterordner «Belege» an.</p>
+      <button class="btn main" id="localPick">Ordner wählen</button></div>
+  </section>
+</main>
+<div class="bar" id="bar" hidden><div class="wrap"><button class="btn main" id="save"></button></div></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="accDlg" aria-labelledby="accH"><form id="accForm"><h2 id="accH">Neues Konto</h2>
+  <label>Kontonummer und Bezeichnung<input type="text" id="accName" list="plan" autocomplete="off" placeholder="z. B. 6210 Benzin" required></label>
+  <datalist id="plan"></datalist><p class="err" id="accErr" hidden></p>
+  <div class="row"><button type="button" class="btn" id="accCancel">Abbrechen</button><button class="btn main">Konto anlegen</button></div></form></dialog>
+<dialog id="odDlg" aria-labelledby="odH"><h2 id="odH">Ordner in OneDrive</h2><p class="hint" id="odPath"></p><button class="link" id="odUp">Eine Ebene höher</button>
+  <ul class="list" id="odList" style="margin:4px 0 16px;max-height:45vh;overflow:auto"></ul>
+  <div class="row"><button class="btn" id="odCancel">Abbrechen</button><button class="btn main" id="odUse">Diesen Ordner verwenden</button></div></dialog>
+<dialog id="view" aria-label="Beleg gross"><img id="viewImg" alt="Beleg"><button class="btn" id="viewClose">Schliessen</button></dialog>
+<script src="config.js"></script>
+<script src="msal-browser.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
